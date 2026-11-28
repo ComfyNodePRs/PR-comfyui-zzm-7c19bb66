@@ -334,8 +334,8 @@ function installStyles() {
   .zzmaus-lora-strengthbox.out-of-range { border-color: rgba(255,202,22,.20); }
   .zzmaus-lora-folder { padding: 6px 8px 2px; color: var(--zzm-dim,#b0b4ba); font-size: 11.5px;
     text-transform: uppercase; letter-spacing: 0.04em; }
-  .zzmaus-lora-hoverthumb { position: fixed; z-index: 10001; max-width: 180px;
-    max-height: 180px; border-radius: 6px; border: 1px solid var(--zzm-line,#43484e);
+  .zzmaus-lora-hoverthumb { position: fixed; z-index: 10001; max-width: 400px;
+    max-height: 400px; border-radius: 6px; border: 1px solid var(--zzm-line,#43484e);
     box-shadow: 0 8px 28px rgba(0,0,0,.5); pointer-events: none; background: var(--zzm-panel,#212225); }
   .zzmaus-lora-range { display: flex; align-items: center; gap: 6px; }
   .zzmaus-lora-name { flex: 1 1 auto; min-width: 0; height: 24px; border: 1px solid var(--zzm-line,#43484e);
@@ -613,9 +613,15 @@ function closePopup() {
 // browser asks for the picture again instead of reusing a failed load.
 let thumbVersion = 0;
 
+// The picture's long side, mirroring THUMB_EDGE on the server. It rides in the
+// URL so a browser still holding an older, smaller copy fetches this one.
+const THUMB_SIZE = 512;
+
 function thumbUrl(name) {
   const version = thumbVersion ? `&v=${thumbVersion}` : "";
-  return api.apiURL(`/zzmaus/lora/thumb?name=${encodeURIComponent(name)}${version}`);
+  return api.apiURL(
+    `/zzmaus/lora/thumb?name=${encodeURIComponent(name)}&s=${THUMB_SIZE}${version}`,
+  );
 }
 
 // A picture was saved: the next hover and the card show it.

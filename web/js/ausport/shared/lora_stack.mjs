@@ -320,8 +320,8 @@ export function hoverRowIndex(centers, y) {
 
 // Hover-thumbnail placement: below-right of the cursor, flipped left when the
 // viewport edge is near, never off-screen. `edge` is the thumb's largest side
-// plus its margin.
-export function thumbPosition(x, y, viewportWidth, viewportHeight, edge = 188, offset = 14) {
+// plus its margin (400px preview + 8px).
+export function thumbPosition(x, y, viewportWidth, viewportHeight, edge = 408, offset = 14) {
   let left = x + offset;
   if (left + edge > viewportWidth) left = Math.max(4, x - edge - offset);
   let top = y + offset;

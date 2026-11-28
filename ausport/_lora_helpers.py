@@ -21,8 +21,10 @@ except ImportError:  # pragma: no cover - only outside ComfyUI
 STRENGTH_LIMIT = 10.0
 _THUMB_SUFFIXES = (".preview.png", ".preview.jpg", ".preview.jpeg", ".preview.webp",
                    ".png", ".jpg", ".jpeg", ".webp")
-# The node shows a preview at 180 px at most; twice that keeps it sharp.
-THUMB_EDGE = 360
+# The hover preview shows at 400 px at most; a little more keeps it sharp on
+# high-DPI screens. The picture cache is keyed by this edge, so old 360 px
+# copies are ignored rather than served.
+THUMB_EDGE = 512
 
 
 def clamp_strength(value: Any, fallback: float = 1.0) -> float:
